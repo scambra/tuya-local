@@ -1,0 +1,123 @@
+name: Pool thermometer
+products:
+  - id: bev7tpincjaysgzs
+    manufacturer: Raddy
+    model: PT-3
+    model_id: EM3406TY
+entities:
+  - entity: sensor
+    class: temperature
+    icon: "mdi:home-thermometer"
+    translation_key: ambient_temperature
+    dps:
+      - id: 101
+        name: sensor
+        type: integer
+        class: measurement
+        unit: C
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 102
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+  - entity: sensor
+    class: temperature
+    icon: "mdi:thermometer"
+    translation_key: ch1_temperature
+    dps:
+      - id: 103
+        name: sensor
+        type: integer
+        class: measurement
+        unit: C
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: humidity
+    translation_key: ch1_humidity
+    dps:
+      - id: 104
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+  - entity: sensor
+    class: temperature
+    icon: "mdi:thermometer"
+    translation_key: ch2_temperature
+    dps:
+      - id: 106
+        name: sensor
+        type: integer
+        class: measurement
+        unit: C
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: humidity
+    translation_key: ch2_humidity
+    dps:
+      - id: 107
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+  - entity: sensor
+    class: temperature
+    icon: "mdi:pool-thermometer"
+    translation_key: pool_temperature
+    dps:
+      - id: 108
+        name: sensor
+        type: integer
+        class: measurement
+        unit: C
+        mapping:
+          - scale: 10
+  - entity: select
+    name: Temperature unit
+    category: config
+    dps:
+      - id: 112
+        name: option
+        type: boolean
+        mapping:
+          - dps_val: true
+            value: celsius
+          - dps_val: false
+            value: fahrenheit
+  - entity: select
+    name: Backlight brightness
+    translation_key: backlight
+    category: config
+    dps:
+      - id: 118
+        name: option
+        type: string
+        mapping:
+          - dps_val: "close"
+            value: off
+          - dps_val: "low"
+            value: low
+          - dps_val: "middle"
+            value: middle
+          - dps_val: "high"
+            value: high
+  - entity: select
+    name: Time format
+    category: config
+    dps:
+      - id: 119
+        name: option
+        type: boolean
+        mapping:
+          - dps_val: false
+            value: 24_hour
+          - dps_val: true
+            value: 12_hour
+            value: "12 hour"
