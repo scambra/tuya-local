@@ -120,4 +120,3 @@ entities:
             value: 24_hour
           - dps_val: true
             value: 12_hour
-            value: "12 hour"
